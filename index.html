@@ -4,13 +4,647 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sunil Nath | Portfolio</title>
+    <meta name="description" content="Sunil Nath - Software developer portfolio, projects and technical skills.">
+    <title>Sunil Nath | Software Developer</title>
+
+    <style>
+        :root {
+            --bg: #0b1120;
+            --surface: #111827;
+            --border: #243044;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 24px;
+        }
+
+        nav {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 72px;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(
+                ellipse at top right,
+                #142d45,
+                transparent 60%
+            );
+        }
+
+        .hero-content {
+            max-width: 780px;
+            padding: 80px 0;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-family: monospace;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(48px, 8vw, 86px);
+            line-height: 1.1;
+            letter-spacing: -3px;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: clamp(22px, 4vw, 36px);
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 18px;
+            max-width: 650px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 85px 0;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            margin-bottom: 32px;
+        }
+
+        .about-text {
+            max-width: 800px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .about-text p {
+            margin-bottom: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(260px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 26px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: #16283b;
+            color: var(--accent);
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-family: monospace;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .number {
+            color: var(--accent);
+            font-family: monospace;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .education {
+            border-left: 3px solid var(--accent);
+            padding-left: 24px;
+        }
+
+        .education p {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: var(--muted);
+            max-width: 550px;
+            margin: 15px auto 28px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .nav-content {
+                flex-direction: column;
+                justify-content: center;
+                padding: 14px 0;
+            }
+
+            .nav-links {
+                gap: 16px;
+                justify-content: center;
+            }
+
+            section {
+                padding: 55px 0;
+                scroll-margin-top: 120px;
+            }
+
+            h1 {
+                letter-spacing: -1px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Welcome to my website!</h1>
-    <p>My name is Sunil Nath.</p>
-    <p>I am an Applied Computer Science student.</p>
-    <h2>ACS 3220 - Docker, DevOps & Deployments</h2>
-    <p>My first website deployed using GitHub Pages.</p>
+
+    <nav>
+        <div class="container nav-content">
+            <a class="logo" href="#home">
+                SN<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    Hello, world. My name is
+                </p>
+
+                <h1>Sunil Nath.</h1>
+
+                <h2>
+                    Software Developer & Problem Solver
+                </h2>
+
+                <p>
+                    I am an Applied Computer Science student
+                    passionate about backend engineering,
+                    full-stack development, artificial
+                    intelligence, and building software
+                    that solves real-world problems.
+                </p>
+
+                <div class="buttons">
+                    <a class="button primary" href="#projects">
+                        Explore My Projects
+                    </a>
+
+                    <a class="button"
+                       href="https://github.com/YogiSunil"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GitHub Profile
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="about">
+            <div class="container">
+
+                <h2 class="section-title">About Me</h2>
+
+                <div class="about-text">
+
+                    <p>
+                        I am a software developer studying
+                        Applied Computer Science at Dominican
+                        University of California.
+                    </p>
+
+                    <p>
+                        My interests include backend systems,
+                        web application development, databases,
+                        artificial intelligence, and cloud
+                        infrastructure. I enjoy understanding
+                        how software works beyond the user
+                        interface.
+                    </p>
+
+                    <p>
+                        Alongside my academic studies, I have
+                        experience working with logistics
+                        operations, which has helped me
+                        understand real-world business problems
+                        and opportunities for automation.
+                    </p>
+
+                    <p>
+                        I am currently expanding my knowledge
+                        of Docker, DevOps, networking, and
+                        application deployment.
+                    </p>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+
+                <h2 class="section-title">Technical Skills</h2>
+
+                <p class="section-description">
+                    Technologies I have worked with through
+                    coursework and personal projects.
+                </p>
+
+                <div class="grid">
+
+                    <article class="card">
+                        <h3>Programming Languages</h3>
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">Go</span>
+                            <span class="tag">SQL</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <h3>Web Development</h3>
+                        <div class="tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">Astro</span>
+                            <span class="tag">REST APIs</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <h3>Databases & Cloud</h3>
+                        <div class="tags">
+                            <span class="tag">MongoDB</span>
+                            <span class="tag">Firebase</span>
+                            <span class="tag">AWS S3</span>
+                            <span class="tag">Cloudflare</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <h3>DevOps & Tools</h3>
+                        <div class="tags">
+                            <span class="tag">Docker</span>
+                            <span class="tag">Linux</span>
+                            <span class="tag">Git</span>
+                            <span class="tag">GitHub</span>
+                            <span class="tag">DNS</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+
+                <h2 class="section-title">Selected Projects</h2>
+
+                <p class="section-description">
+                    Exploring software engineering through
+                    practical applications.
+                </p>
+
+                <div class="grid">
+
+                    <article class="card">
+                        <div class="number">01 / WEB DEVELOPMENT</div>
+
+                        <h3>Logistics Website</h3>
+
+                        <p>
+                            A responsive logistics website
+                            featuring transportation service
+                            information, shipment quote requests,
+                            and cloud-based deployment.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">Astro</span>
+                            <span class="tag">Tailwind CSS</span>
+                            <span class="tag">Cloudflare</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="number">02 / ARTIFICIAL INTELLIGENCE</div>
+
+                        <h3>AI Meal Planner</h3>
+
+                        <p>
+                            An AI-powered application that
+                            helps users identify available
+                            ingredients and generate meal
+                            recommendations.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">AI</span>
+                            <span class="tag">API Integration</span>
+                            <span class="tag">JSON</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="number">03 / AUGMENTED REALITY</div>
+
+                        <h3>Gesture Combat AR</h3>
+
+                        <p>
+                            An experimental augmented reality
+                            combat application exploring
+                            hand tracking, gesture recognition,
+                            and interactive elemental abilities.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">Unity</span>
+                            <span class="tag">C#</span>
+                            <span class="tag">XR</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/YogiSunil/gesture-combat-ar"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View source code &rarr;
+                        </a>
+                    </article>
+
+                    <article class="card">
+                        <div class="number">04 / BACKEND DEVELOPMENT</div>
+
+                        <h3>Go Web Scraper</h3>
+
+                        <p>
+                            A web scraping project exploring
+                            automated data extraction and
+                            processing using Go and the Colly
+                            scraping framework.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">Go</span>
+                            <span class="tag">Colly</span>
+                            <span class="tag">Web Scraping</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="number">05 / AUTOMATION</div>
+
+                        <h3>Nexa Voice Assistant</h3>
+
+                        <p>
+                            A Python-based voice assistant
+                            project exploring speech recognition,
+                            text-to-speech, and voice-driven
+                            interactions.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Speech Recognition</span>
+                            <span class="tag">TTS</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="number">06 / DEVOPS</div>
+
+                        <h3>Application Deployment</h3>
+
+                        <p>
+                            An ongoing exploration of containerized
+                            applications, DNS configuration,
+                            cloud servers, and automated
+                            deployment workflows.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">Docker</span>
+                            <span class="tag">GitHub Pages</span>
+                            <span class="tag">DNS</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <div class="container">
+
+                <h2 class="section-title">Education</h2>
+
+                <div class="education">
+                    <h3>Dominican University of California</h3>
+
+                    <p>
+                        Bachelor of Science in Applied
+                        Computer Science
+                    </p>
+
+                    <p>
+                        Areas of study: software engineering,
+                        data structures, algorithms, web
+                        development, and DevOps.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="container">
+
+                <h2 class="section-title">Let's Connect</h2>
+
+                <p>
+                    I am interested in software engineering
+                    opportunities, open-source collaboration,
+                    and building meaningful technology.
+                </p>
+
+                <a class="button primary"
+                   href="https://github.com/YogiSunil"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Connect on GitHub
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            &copy; <span id="year"></span> Sunil Nath.
+            Built with HTML, CSS and JavaScript.
+        </p>
+
+        <p>Hosted on GitHub Pages.</p>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
 </body>
 </html>
